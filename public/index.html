@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080716">
+<title>StarHug Tree · Gesture Controls</title>
+<meta name="description" content="Spiral upward to grow a Christmas tree, light the star and discover your memories.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23101735'/%3E%3Cpath d='M20 2Q21 19 37 20Q21 21 20 38Q19 21 3 20Q19 19 20 2Z' fill='%23fff7dd'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<symbol id="star" viewBox="0 0 32 32"><path d="M13 2Q14.2 15 25 16Q14.2 17 13 30Q11.8 17 1 16Q11.8 15 13 2M25 0Q25.5 6.5 31 7Q25.5 7.5 25 14Q24.5 7.5 19 7Q24.5 6.5 25 0M25 21Q25.5 25.5 30 26Q25.5 26.5 25 31Q24.5 26.5 20 26Q24.5 25.5 25 21" fill="currentColor" stroke="none"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M16 5h6m-3-3v6M3 17l5-5 4 4 3-3 5 5"/><circle cx="9" cy="8.5" r="1.3"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M7 13V5.5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v6.2-4a1.5 1.5 0 0 1 3 0v8.4c0 4.2-2.8 6.6-6.7 6.6-3.5 0-5-1.6-6.6-4L2.5 13a1.6 1.6 0 0 1 2.4-2z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l12 8q1.5 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .5-1.5 1.1-1.5 2.2m0 3.1h.01"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+</svg>
+<main id="stage" data-scene="orbit">
+<div id="sky"><div id="still"></div><canvas id="stardust"></canvas><canvas id="fx"></canvas></div>
+<div id="stars" aria-label="Star album"></div>
+<img id="message" alt="Make a Wish" src="wish.png" draggable="false">
+<header><div class="logo"><svg><use href="#star"/></svg>StarHug Tree<span id="statusLabel">Starting gestures…</span></div>
+<nav><button id="addNew" title="Add photos and videos">A</button><button id="playNew" title="Christmas slideshow">P</button><button id="changeNew" title="Grow the tree">C</button>
+<button id="camera" title="Turn on camera gestures" aria-label="Turn on camera gestures">H<span hidden>Turn on gestures</span></button>
+<button hidden id="music" aria-label="Mute" title="Mute"><svg><use href="#audio"/></svg></button>
+<button id="fullscreen" aria-label="Full screen" title="Full screen">F</button>
+<button hidden id="helpBtn" aria-label="How to play" title="How to play"><svg><use href="#help"/></svg></button>
+</nav></header>
+<footer>
+<div id="hint" aria-live="polite">Starting gestures…</div>
+<div class="actions"><button id="seeAll" class="primary">Open the album</button>
+<button id="pick" class="primary"><svg><use href="#photo"/></svg><span>Add photos and videos</span></button>
+<button id="next"><svg><use href="#star"/></svg><span>Grow the tree</span></button>
+<button id="reel" hidden><svg><use href="#play"/></svg><span>Christmas slideshow</span></button>
+</div>
+<button id="manage" class="bare"><svg><use href="#lock"/></svg><span>Add photos and videos · Up to 100 items</span></button>
+</footer>
+<div id="viewer" hidden>
+<div id="count"></div><div id="handViewer"></div>
+<button id="exit" class="exit"><svg><use href="#close"/></svg><span>Back to the stars</span></button>
+<div id="slide"></div>
+<div class="transport">
+<button id="prev" aria-label="Previous"><svg><path d="m15 5-7 7 7 7"/></svg></button>
+<button id="pause">Pause</button>
+<button id="skip" aria-label="Next"><svg><path d="m9 5 7 7-7 7"/></svg></button>
+<button id="volume" aria-label="Sound"><svg><use href="#audio"/></svg></button>
+</div>
+</div>
+<div id="pointer" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input id="files" type="file" accept="image/*,video/*" multiple hidden>
+</main>
+<dialog id="guide"><button class="x" aria-label="Close"><svg><use href="#close"/></svg></button>
+<h1>Memories in the Stars</h1>
+<p>Press A to add photos or videos. Press C to advance without gestures. Press H to toggle the camera or F for full screen.</p>
+<h2>Explore your album</h2>
+<p>Select a photo to enlarge it. Videos play automatically when opened. Press P to start or resume the Christmas slideshow.</p>
+<h2 id="gestureTitle">Hand gestures</h2>
+<p id="gestureHelp">Hold one hand in front of the camera. Start low and spiral upward twice with your index finger. Starlight follows your fingertip as the Christmas tree grows from the ground up. Pause anytime and spiral up again to continue.</p>
+<p>When the star appears at the top, press your thumb and middle finger together and snap to light it. Open both hands to reveal the stars.</p>
+<p>Move your hand to choose a photo. Pinch your thumb and index finger together to open it. Videos play automatically. Open your hand to return to the stars.</p>
+<p>With the album spread out, start with both palms apart. Slowly bring them together to restore the glowing tree. Lower your hands, then open them again to explore your photos.</p>
+<h2>Christmas slideshow</h2>
+<p>Among the stars, make a fist with one hand and hold it for 0.7 seconds to play your photos in filename order. Open videos individually among the stars. Open your hand, then make a fist again to pause and return to the stars. The slideshow will pick up where you left off.</p>
+<p>You can also clap twice or press P to play or pause.</p>
+<p class="fine">Your photos and videos stay on this Mac.</p>
+<button class="primary done">Got it</button>
+</dialog>
+<dialog id="library"><button class="x" aria-label="Close"><svg><use href="#close"/></svg></button><h1>My Album</h1>
+<p id="stats"></p><p>Refreshing the page clears your selection. Your original files are untouched.</p>
+<div class="stack"><button class="primary" id="more">Add more</button><button id="replace">Choose new files</button><button class="bare" id="empty">Clear album</button></div>
+</dialog>
+<script src="render.js"></script><script src="hands.js"></script><script src="app.js"></script>
+</body></html>
